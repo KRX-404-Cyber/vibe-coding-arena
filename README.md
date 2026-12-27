@@ -27,8 +27,10 @@ Assets officiels intégrés (or `#C9A227` / bleu marine / cyan, sur fond clair) 
 - `assets/icon-vca.jpg` — emblème, affiché dans l'en-tête.
 - `assets/favicon.png` — favicon du site.
 - `assets/arena.mp4` + `assets/arena-poster.jpg` — vidéo officielle de l'arène
-  (4 s, muette, boucle) dans le hero, badge « Create Beyond Limits » ;
-  lecture automatique désactivée si `prefers-reduced-motion`.
+  (4 s, muette, boucle) en **fond plein hero**, sous un voile clair dégradé
+  qui garde le texte lisible et l'ambiance éclairée ; badge
+  « Create Beyond Limits » intégré au hero. Lecture automatique désactivée
+  si `prefers-reduced-motion` (poster en fond), pause hors écran.
 - Signature **« Create Beyond Limits »** : bandeau défilant, hero, règles, pied de page.
 
 Déploiement : déposer le dossier tel quel sur Vercel (ou tout hébergeur statique).
