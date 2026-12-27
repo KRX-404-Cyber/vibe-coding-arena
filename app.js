@@ -242,14 +242,14 @@ function renderStats() {
   const totalVotes = projects.reduce((s, p) => s + projectVotes(p), 0);
   const participants = new Set(projects.map(p => p.author)).size;
   const html = `
-    <div class="stat"><b>${projects.length}</b><small>Projets en lice</small></div>
-    <div class="stat"><b>${totalVotes}</b><small>Votes du public</small></div>
-    <div class="stat"><b>${participants}</b><small>Participants / équipes</small></div>
-    <div class="stat"><b>${CHALLENGES.length}</b><small>Challenges</small></div>`;
+    <div class="stat"><b data-count="${projects.length}">0</b><small>Projets en lice</small></div>
+    <div class="stat"><b data-count="${totalVotes}">0</b><small>Votes du public</small></div>
+    <div class="stat"><b data-count="${participants}">0</b><small>Participants / équipes</small></div>
+    <div class="stat"><b data-count="${CHALLENGES.length}">0</b><small>Challenges</small></div>`;
   $("#heroStats").innerHTML = html;
   $("#adminStats").innerHTML = html + `
-    <div class="stat"><b>${submissions.filter(s => s.status === "en-attente").length}</b><small>En attente</small></div>
-    <div class="stat"><b>${Object.keys(votes).length}</b><small>Mes votes (ce navigateur)</small></div>`;
+    <div class="stat"><b data-count="${submissions.filter(s => s.status === "en-attente").length}">0</b><small>En attente</small></div>
+    <div class="stat"><b data-count="${Object.keys(votes).length}">0</b><small>Mes votes (ce navigateur)</small></div>`;
 }
 
 function renderHome() {
@@ -298,7 +298,7 @@ function renderRanking() {
     p.challengeId === CURRENT_CHALLENGE_ID && p.status === "valide"));
   const max = Math.max(1, ...list.map(projectVotes));
   $("#rankingList").innerHTML = list.length ? list.map((p, i) => `
-    <div class="rank-row">
+    <div class="rank-row${i < 3 ? " podium-" + (i + 1) : ""}">
       <span class="rank-num">${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : "#" + (i + 1)}</span>
       <div class="rank-info"><b>${esc(p.name)} ${p.demo ? `<span class="badge badge-demo">🧪 Démonstration</span>` : ""}</b>
       <small>${esc(p.author)} · ${esc(CATEGORY_LABEL[p.category] || "")} · soumis le ${esc(new Date(p.submittedAt).toLocaleDateString("fr-FR"))}</small></div>
@@ -341,6 +341,7 @@ function renderAdmin() {
 function renderAll() {
   renderHome(); renderChallenges(); renderProjects();
   renderRanking(); renderHof(); renderMySubmissions(); renderAdmin();
+  enhanceDesign();
 }
 
 /* ---------------- Vote ---------------- */
@@ -401,6 +402,7 @@ function showView(name) {
   $$(".nav a[data-nav]").forEach(a => a.classList.toggle("active", a.dataset.nav === name));
   $("#nav").classList.remove("open");
   window.scrollTo({ top: 0, behavior: "smooth" });
+  requestAnimationFrame(enhanceDesign);
 }
 function route() { showView(location.hash.replace("#", "") || "accueil"); }
 window.addEventListener("hashchange", route);
@@ -574,12 +576,13 @@ $("#challengeFilters").addEventListener("click", (e) => {
   if (!chip) return;
   challengeFilter = chip.dataset.cf;
   $$("#challengeFilters .chip").forEach(c => c.classList.toggle("active", c === chip));
-  renderChallenges();
+  renderChallenges(); enhanceDesign();
 });
 
 ["searchInput", "filterCategory", "filterStatus", "sortSelect"].forEach(id => {
-  $("#" + id).addEventListener("input", renderProjects);
-  $("#" + id).addEventListener("change", renderProjects);
+  const rerender = () => { renderProjects(); enhanceDesign(); };
+  $("#" + id).addEventListener("input", rerender);
+  $("#" + id).addEventListener("change", rerender);
 });
 
 $("#resetBtn").addEventListener("click", () => {
@@ -588,6 +591,69 @@ $("#resetBtn").addEventListener("click", () => {
   profile = null; submissions = []; votes = {};
   location.reload();
 });
+
+
+/* ---------------- Design : révélations, compteurs, barres, CTA magnétique ---------------- */
+const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const revealObserver = ("IntersectionObserver" in window && !REDUCED_MOTION)
+  ? new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add("in"); revealObserver.unobserve(en.target); }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" })
+  : null;
+
+function animateCounter(el) {
+  const target = Number(el.dataset.count || 0);
+  if (REDUCED_MOTION || target === 0) { el.textContent = String(target); return; }
+  const duration = 1100, start = performance.now();
+  const step = now => {
+    const t = Math.min(1, (now - start) / duration);
+    el.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+function enhanceDesign() {
+  // Cartes, lignes de classement et stats générées dynamiquement : révélation en cascade
+  $$(".card, .rank-row, .stat").forEach((el, i) => {
+    if (!el.classList.contains("reveal")) {
+      el.classList.add("reveal");
+      el.style.setProperty("--i", String(i % 6));
+    }
+  });
+  $$(".reveal:not(.in)").forEach(el => {
+    if (revealObserver) revealObserver.observe(el);
+    else el.classList.add("in");
+  });
+  // Compteurs animés des statistiques
+  $$(".stat b[data-count]").forEach(el => {
+    if (!el.dataset.counted) { el.dataset.counted = "1"; animateCounter(el); }
+  });
+  // Barres de classement : remplissage animé depuis 0
+  $$(".rank-bar i").forEach(bar => {
+    if (bar.dataset.animated) return;
+    bar.dataset.animated = "1";
+    const target = bar.style.width;
+    if (REDUCED_MOTION) return;
+    bar.style.width = "0%";
+    requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = target; }));
+  });
+}
+
+// CTA principal magnétique (souris uniquement)
+if (!REDUCED_MOTION && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  $$(".magnetic").forEach(el => {
+    el.addEventListener("mousemove", e => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width / 2) / r.width;
+      const y = (e.clientY - r.top - r.height / 2) / r.height;
+      el.style.transform = `translate(${x * 10}px, ${y * 7 - 2}px)`;
+    });
+    el.addEventListener("mouseleave", () => { el.style.transform = ""; });
+  });
+}
 
 /* ---------------- Démarrage ---------------- */
 initTheme();
