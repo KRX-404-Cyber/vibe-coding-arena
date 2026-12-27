@@ -4,9 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vibe Coding Arena — INFORMATIQUE LABS</title>
-<meta name="description" content="Plateforme de compétitions de Vibe Coding par INFORMATIQUE LABS. Crée avec l'IA, soumets ton projet, le public vote, les meilleurs gagnent.">
+<meta name="description" content="Vibe Coding Arena — Create Beyond Limits. Plateforme de compétitions de Vibe Coding par INFORMATIQUE LABS : crée avec l'IA, soumets ton projet, le public vote, les meilleurs gagnent.">
+<meta name="theme-color" content="#fbf9ff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vibe Coding Arena — Create Beyond Limits">
+<meta property="og:description" content="Crée avec l'IA. Le public décide. Compétitions de Vibe Coding par INFORMATIQUE LABS, vote public sans compte.">
+<meta property="og:image" content="assets/logo-vca.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vibe Coding Arena — Create Beyond Limits">
+<meta name="twitter:description" content="Crée avec l'IA. Le public décide. Une initiative INFORMATIQUE LABS.">
+<meta name="twitter:image" content="assets/logo-vca.jpg">
 <link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%237c3aed'/><text x='50' y='68' font-size='52' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'>&lt;/&gt;</text></svg>">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-vca.jpg">
 </head>
 <body>
 <div class="bg-grid" aria-hidden="true"></div>
@@ -14,7 +24,7 @@
 
 <header class="topbar">
   <a class="brand" href="#accueil" data-nav="accueil" aria-label="Vibe Coding Arena — accueil">
-    <span class="brand-mark">&lt;/&gt;</span>
+    <img class="brand-mark" src="assets/icon-vca.jpg" alt="" width="42" height="42">
     <span class="brand-text">VIBE CODING <strong>ARENA</strong><small>INFORMATIQUE LABS</small></span>
   </a>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -56,13 +66,20 @@
           <a class="btn btn-primary btn-hero magnetic" href="#participer" data-nav="participer">Soumettre mon projet <span aria-hidden="true">→</span></a>
           <a class="btn btn-ghost btn-hero" href="#realisations" data-nav="realisations">Voir et voter</a>
         </div>
+        <figure class="arena-video reveal">
+          <div class="arena-video-frame">
+            <video id="arenaVideo" src="assets/arena.mp4" poster="assets/arena-poster.jpg" muted loop playsinline preload="auto" aria-label="Vidéo officielle de l'arène Vibe Coding Arena"></video>
+            <span class="arena-video-badge">✦ Create Beyond Limits</span>
+          </div>
+          <figcaption>L'arène officielle <strong>Vibe Coding Arena</strong> — entre, crée, laisse le public décider.</figcaption>
+        </figure>
         <div class="hero-stats" id="heroStats"></div>
       </div>
     </div>
 
     <div class="marquee" aria-hidden="true"><div class="marquee-track">
-      <span>APPRENDRE</span><i>✦</i><span>CRÉER</span><i>✦</i><span>INNOVER</span><i>✦</i><span>ENSEMBLE</span><i>✦</i><span>VOTE PUBLIC</span><i>✦</i><span>ZÉRO JURY</span><i>✦</i>
-      <span>APPRENDRE</span><i>✦</i><span>CRÉER</span><i>✦</i><span>INNOVER</span><i>✦</i><span>ENSEMBLE</span><i>✦</i><span>VOTE PUBLIC</span><i>✦</i><span>ZÉRO JURY</span><i>✦</i>
+      <span>CREATE BEYOND LIMITS</span><i>✦</i><span>APPRENDRE</span><i>✦</i><span>CRÉER</span><i>✦</i><span>INNOVER</span><i>✦</i><span>ENSEMBLE</span><i>✦</i><span>VOTE PUBLIC</span><i>✦</i><span>ZÉRO JURY</span><i>✦</i>
+      <span>CREATE BEYOND LIMITS</span><i>✦</i><span>APPRENDRE</span><i>✦</i><span>CRÉER</span><i>✦</i><span>INNOVER</span><i>✦</i><span>ENSEMBLE</span><i>✦</i><span>VOTE PUBLIC</span><i>✦</i><span>ZÉRO JURY</span><i>✦</i>
     </div></div>
 
     <div class="section-head reveal"><div><p class="kicker">01 · L'arène du moment</p><h2>Challenge en cours</h2></div></div>
@@ -80,6 +97,7 @@
     <div class="rules glass reveal">
       <p class="kicker">Le règlement</p>
       <h2>Les règles de l'arène</h2>
+      <p class="rules-signature">Notre signature : <strong>Create Beyond Limits</strong> — crée au-delà des limites, avec l'IA comme alliée et le public comme seul juge.</p>
       <ul>
         <li><span class="rule-num">01</span><p><strong>Tous les outils IA sont autorisés</strong> — ChatGPT, Claude, Gemini, Cursor, Copilot, v0, Bolt… crée comme tu veux.</p></li>
         <li><span class="rule-num">02</span><p><strong>Vote public sans compte</strong> — 1 vote par personne et par challenge.</p></li>
@@ -212,7 +230,8 @@
 </main>
 
 <footer>
-  <p class="foot-brand">VIBE CODING <strong>ARENA</strong></p>
+  <img class="foot-logo" src="assets/logo-vca.jpg" alt="Logo officiel Vibe Coding Arena — Create Beyond Limits" loading="lazy">
+  <p class="foot-slogan">CREATE BEYOND LIMITS</p>
   <p>Apprendre. Créer. Innover. Ensemble. — une initiative <strong>INFORMATIQUE LABS</strong></p>
   <p class="foot-small">Phase 1 / démo locale : votes et soumissions sont stockés dans ton navigateur (localStorage). Backend Supabase en Phase 2.</p>
 </footer>

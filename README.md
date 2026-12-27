@@ -15,8 +15,21 @@ Application statique autonome, sans aucune dépendance externe (pas de CDN) :
 | Fichier      | Rôle                                             |
 |--------------|--------------------------------------------------|
 | `index.html` | Structure des vues (SPA)                         |
-| `styles.css` | Design noir terminal / glassmorphism, responsive |
+| `styles.css` | Design clair éclairé, motion design, responsive  |
 | `app.js`     | Logique complète (données, vote, admin, thème)   |
+| `assets/`    | Identité officielle (voir ci-dessous)            |
+
+### 🎨 Identité officielle — *Create Beyond Limits*
+
+Assets officiels intégrés (or `#C9A227` / bleu marine / cyan, sur fond clair) :
+
+- `assets/logo-vca.jpg` — logo complet, affiché au pied de page et en `og:image`.
+- `assets/icon-vca.jpg` — emblème, affiché dans l'en-tête.
+- `assets/favicon.png` — favicon du site.
+- `assets/arena.mp4` + `assets/arena-poster.jpg` — vidéo officielle de l'arène
+  (4 s, muette, boucle) dans le hero, badge « Create Beyond Limits » ;
+  lecture automatique désactivée si `prefers-reduced-motion`.
+- Signature **« Create Beyond Limits »** : bandeau défilant, hero, règles, pied de page.
 
 Déploiement : déposer le dossier tel quel sur Vercel (ou tout hébergeur statique).
 Aucune étape de build.
