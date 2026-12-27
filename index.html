@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vibe Coding Arena — INFORMATIQUE LABS</title>
+<meta name="description" content="Plateforme de compétitions de Vibe Coding par INFORMATIQUE LABS. Crée avec l'IA, soumets ton projet, le public vote, les meilleurs gagnent.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#accueil" data-nav="accueil">
+    <span class="brand-mark">&lt;/&gt;</span>
+    <span class="brand-text">VIBE CODING <strong>ARENA</strong><small>INFORMATIQUE LABS</small></span>
+  </a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav class="nav" id="nav">
+    <a href="#accueil" data-nav="accueil">Accueil</a>
+    <a href="#challenges" data-nav="challenges">Challenges</a>
+    <a href="#realisations" data-nav="realisations">Réalisations</a>
+    <a href="#classement" data-nav="classement">Classement</a>
+    <a href="#halloffame" data-nav="halloffame">Hall of Fame</a>
+    <a href="#participer" data-nav="participer" class="nav-cta">Participer</a>
+    <a href="#admin" data-nav="admin">Admin</a>
+    <button class="theme-btn" id="themeBtn" aria-label="Basculer mode sombre/clair">☀️</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ ACCUEIL ============ -->
+  <section class="view" id="view-accueil">
+    <div class="hero">
+      <p class="hero-badge"><span class="pulse-dot"></span> Challenge en cours · commencé le 25 décembre 2026</p>
+      <h1>Crée avec l'IA.<br><span class="grad">Le public décide.</span></h1>
+      <p class="hero-sub">La plateforme de compétitions de <strong>Vibe Coding</strong> d'INFORMATIQUE LABS. Tous les outils IA sont autorisés. Pas de jury : <strong>les gagnants sont désignés uniquement par le vote public</strong>, sans compte, 1 vote par personne et par challenge.</p>
+      <div class="countdown-wrap">
+        <p class="countdown-label">⏳ Soumission des résultats avant le <strong>29 décembre 2026, 23h59</strong> (heure du Bénin)</p>
+        <div class="countdown" id="countdown" role="timer" aria-label="Compte à rebours">
+          <div><span id="cd-j">--</span><small>jours</small></div>
+          <div><span id="cd-h">--</span><small>heures</small></div>
+          <div><span id="cd-m">--</span><small>min</small></div>
+          <div><span id="cd-s">--</span><small>sec</small></div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#participer" data-nav="participer">🚀 Soumettre mon projet</a>
+        <a class="btn btn-ghost" href="#realisations" data-nav="realisations">🗳️ Voir et voter</a>
+      </div>
+      <div class="hero-stats" id="heroStats"></div>
+    </div>
+
+    <div class="section-head"><h2>⚔️ Challenge en cours</h2></div>
+    <div id="homeCurrentChallenge"></div>
+
+    <div class="section-head"><h2>🔥 Projets populaires</h2><a href="#realisations" data-nav="realisations">Tout voir →</a></div>
+    <div class="cards" id="homePopular"></div>
+
+    <div class="section-head"><h2>📅 Prochains challenges</h2><a href="#challenges" data-nav="challenges">Catalogue →</a></div>
+    <div class="cards" id="homeUpcoming"></div>
+
+    <div class="section-head"><h2>🏆 Derniers gagnants</h2><a href="#halloffame" data-nav="halloffame">Hall of Fame →</a></div>
+    <div class="cards" id="homeWinners"></div>
+
+    <div class="rules glass">
+      <h2>📜 Les règles de l'arène</h2>
+      <ul>
+        <li>🤖 <strong>Tous les outils IA sont autorisés</strong> : ChatGPT, Claude, Gemini, Cursor, Copilot, v0, Bolt… crée comme tu veux.</li>
+        <li>🗳️ <strong>Vote public sans compte</strong> : 1 vote par personne et par challenge.</li>
+        <li>🏆 <strong>Gagnants uniquement par le vote public</strong> — aucun jury, aucune note cachée.</li>
+        <li>⚖️ <strong>Égalité de votes</strong> : le projet soumis le plus tôt l'emporte.</li>
+        <li>🌱 Deux catégories : <strong>Débutant</strong> et <strong>Avancé</strong>. Individuel ou en équipe.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ CHALLENGES ============ -->
+  <section class="view hidden" id="view-challenges">
+    <div class="page-head"><h1>⚔️ Challenges</h1><p>En cours, à venir, en phase de vote ou terminés : choisis ton arène.</p></div>
+    <div class="filters" id="challengeFilters">
+      <button data-cf="tous" class="chip active">Tous</button>
+      <button data-cf="en-cours" class="chip">🟢 En cours</button>
+      <button data-cf="a-venir" class="chip">📅 À venir</button>
+      <button data-cf="vote" class="chip">🗳️ Vote</button>
+      <button data-cf="termine" class="chip">🏁 Terminés</button>
+    </div>
+    <div class="cards" id="challengeList"></div>
+  </section>
+
+  <!-- ============ RÉALISATIONS ============ -->
+  <section class="view hidden" id="view-realisations">
+    <div class="page-head"><h1>🎨 Réalisations</h1><p>Les projets soumis par les participants. Vote pour ton préféré : 1 vote par challenge, sans compte.</p></div>
+    <div class="toolbar glass">
+      <input type="search" id="searchInput" placeholder="🔍 Rechercher un projet, un auteur, une techno…" aria-label="Recherche">
+      <select id="filterCategory" aria-label="Catégorie">
+        <option value="toutes">Toutes catégories</option>
+        <option value="debutant">🌱 Débutant</option>
+        <option value="avance">🔥 Avancé</option>
+      </select>
+      <select id="filterStatus" aria-label="Statut">
+        <option value="tous">Tous statuts</option>
+        <option value="valide">✅ Validés (votables)</option>
+        <option value="gagnant">🏆 Gagnants</option>
+      </select>
+      <select id="sortSelect" aria-label="Tri">
+        <option value="votes">Tri : plus de votes</option>
+        <option value="recent">Tri : plus récents</option>
+        <option value="ancien">Tri : plus anciens</option>
+      </select>
+    </div>
+    <p class="vote-state" id="voteState"></p>
+    <div class="cards" id="projectList"></div>
+    <p class="empty hidden" id="projectEmpty">Aucun projet ne correspond à ces critères.</p>
+  </section>
+
+  <!-- ============ CLASSEMENT ============ -->
+  <section class="view hidden" id="view-classement">
+    <div class="page-head"><h1>📊 Classement</h1><p>Classement en direct du challenge en cours, recalculé à chaque vote. En cas d'égalité, le projet soumis le plus tôt passe devant.</p></div>
+    <div class="glass rank-wrap"><div id="rankingList"></div></div>
+  </section>
+
+  <!-- ============ HALL OF FAME ============ -->
+  <section class="view hidden" id="view-halloffame">
+    <div class="page-head"><h1>🏆 Hall of Fame</h1><p>Les champions des challenges terminés, désignés par le vote public.</p></div>
+    <div class="cards" id="hofList"></div>
+  </section>
+
+  <!-- ============ PARTICIPER ============ -->
+  <section class="view hidden" id="view-participer">
+    <div class="page-head"><h1>🚀 Espace participant</h1><p>Crée ton profil local, prépare ton projet en brouillon, puis soumets-le. Il passera en « en attente de validation » avant d'apparaître dans la galerie.</p></div>
+
+    <div class="grid-2">
+      <form class="glass form" id="profileForm">
+        <h2>👤 Mon profil</h2>
+        <label>Nom / pseudo *<input name="pseudo" required maxlength="60" placeholder="Ex : KRX_404"></label>
+        <label>Compétences<input name="skills" maxlength="160" placeholder="Ex : JavaScript, UI design, prompt engineering"></label>
+        <label>Lien GitHub<input name="github" type="url" placeholder="https://github.com/…"></label>
+        <label>Autre lien (portfolio, réseaux…)<input name="link" type="url" placeholder="https://…"></label>
+        <button class="btn btn-primary" type="submit">💾 Enregistrer mon profil</button>
+        <p class="form-msg" id="profileMsg"></p>
+      </form>
+
+      <form class="glass form" id="submitForm">
+        <h2>📤 Soumettre un projet</h2>
+        <label>Nom du projet *<input name="name" required maxlength="80" placeholder="Ex : PhishLens"></label>
+        <label>Slogan<input name="slogan" maxlength="120" placeholder="En une phrase, pourquoi voter pour toi ?"></label>
+        <label>Description *<textarea name="description" required rows="4" maxlength="1200" placeholder="Qu'est-ce que ton projet fait ? Quel problème résout-il ? Quels outils IA as-tu utilisés ?"></textarea></label>
+        <label>Lien de démo *<input name="demo" type="url" required placeholder="https://ton-projet.vercel.app"></label>
+        <label>Lien GitHub (optionnel)<input name="github" type="url" placeholder="https://github.com/…"></label>
+        <label>Technologies<input name="techs" maxlength="160" placeholder="Ex : HTML, CSS, JavaScript, Claude"></label>
+        <div class="form-row">
+          <label>Catégorie *
+            <select name="category" required>
+              <option value="debutant">🌱 Débutant</option>
+              <option value="avance">🔥 Avancé</option>
+            </select>
+          </label>
+          <label>Participation *
+            <select name="mode" required>
+              <option value="individuel">👤 Individuel</option>
+              <option value="equipe">👥 Équipe</option>
+            </select>
+          </label>
+        </div>
+        <label id="teamField" class="hidden">Nom de l'équipe / membres<input name="team" maxlength="160" placeholder="Ex : Team Arena — Awa, Yao, Grâce"></label>
+        <div class="form-actions">
+          <button class="btn btn-ghost" type="button" id="draftBtn">📝 Enregistrer le brouillon</button>
+          <button class="btn btn-primary" type="submit">🚀 Soumettre</button>
+        </div>
+        <p class="form-msg" id="submitMsg"></p>
+      </form>
+    </div>
+
+    <div class="section-head"><h2>📦 Mes soumissions</h2></div>
+    <div class="cards" id="mySubmissions"></div>
+    <p class="empty" id="mySubmissionsEmpty">Aucune soumission pour le moment. À toi de jouer !</p>
+  </section>
+
+  <!-- ============ ADMIN ============ -->
+  <section class="view hidden" id="view-admin">
+    <div class="page-head"><h1>🛠️ Administration</h1>
+      <p class="warn">⚠️ Démonstration locale (Phase 1) : cette page n'a pas d'authentification réelle et les données vivent dans ce navigateur. La Phase 2 (Supabase Auth + RLS) verrouillera cet espace.</p>
+    </div>
+    <div class="hero-stats" id="adminStats"></div>
+    <div class="section-head"><h2>⏳ Soumissions en attente de validation</h2></div>
+    <div class="cards" id="adminPending"></div>
+    <p class="empty hidden" id="adminPendingEmpty">Aucune soumission en attente. 🎉</p>
+    <div class="section-head"><h2>🗂️ Toutes les soumissions locales</h2></div>
+    <div class="glass rank-wrap"><div id="adminAll"></div></div>
+    <div class="admin-danger glass">
+      <h3>🧹 Réinitialiser la démo locale</h3>
+      <p>Efface profil, soumissions, votes et brouillon stockés dans ce navigateur.</p>
+      <button class="btn btn-danger" id="resetBtn">Tout réinitialiser</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Vibe Coding Arena</strong> — une initiative <strong>INFORMATIQUE LABS</strong></p>
+  <p class="foot-small">Phase 1 / démo locale : votes et soumissions sont stockés dans ton navigateur (localStorage). Backend Supabase en Phase 2.</p>
+</footer>
+
+<!-- Modale fiche projet -->
+<div class="modal-backdrop hidden" id="modalBackdrop">
+  <div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Fermer">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
