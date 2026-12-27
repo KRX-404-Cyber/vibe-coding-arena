@@ -44,6 +44,8 @@
   <!-- ============ ACCUEIL ============ -->
   <section class="view" id="view-accueil">
     <div class="hero">
+      <video class="hero-video" id="arenaVideo" src="assets/arena.mp4" poster="assets/arena-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+      <div class="hero-veil" aria-hidden="true"></div>
       <div class="arena-rings" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="hero-shapes" aria-hidden="true"><span class="shape s1"></span><span class="shape s2"></span><span class="shape s3"></span><span class="shape s4"></span><span class="shape s5"></span><span class="shape s6"></span></div>
       <div class="hero-inner">
@@ -66,13 +68,7 @@
           <a class="btn btn-primary btn-hero magnetic" href="#participer" data-nav="participer">Soumettre mon projet <span aria-hidden="true">→</span></a>
           <a class="btn btn-ghost btn-hero" href="#realisations" data-nav="realisations">Voir et voter</a>
         </div>
-        <figure class="arena-video reveal">
-          <div class="arena-video-frame">
-            <video id="arenaVideo" src="assets/arena.mp4" poster="assets/arena-poster.jpg" muted loop playsinline preload="auto" aria-label="Vidéo officielle de l'arène Vibe Coding Arena"></video>
-            <span class="arena-video-badge">✦ Create Beyond Limits</span>
-          </div>
-          <figcaption>L'arène officielle <strong>Vibe Coding Arena</strong> — entre, crée, laisse le public décider.</figcaption>
-        </figure>
+        <p class="hero-slogan"><span aria-hidden="true">✦</span> Create Beyond Limits</p>
         <div class="hero-stats" id="heroStats"></div>
       </div>
     </div>

@@ -670,8 +670,9 @@ if (!REDUCED_MOTION && window.matchMedia("(hover: hover) and (pointer: fine)").m
   });
 }
 
-// Vidéo officielle de l'arène : lecture auto seulement si mouvement autorisé,
-// sinon le poster reste affiché (prefers-reduced-motion respecté).
+// Vidéo de fond du hero (arène officielle) : lecture auto seulement si
+// mouvement autorisé, sinon le poster reste en fond (reduced-motion).
+// Pause dès que le hero sort de l'écran.
 (function initArenaVideo() {
   const video = document.getElementById("arenaVideo");
   if (!video) return;
@@ -681,7 +682,7 @@ if (!REDUCED_MOTION && window.matchMedia("(hover: hover) and (pointer: fine)").m
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(entries => {
       entries.forEach(en => { if (en.isIntersecting) play(); else video.pause(); });
-    }, { threshold: 0.25 });
+    }, { threshold: 0.08 });
     io.observe(video);
   } else {
     play();
