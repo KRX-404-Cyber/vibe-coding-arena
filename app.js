@@ -670,6 +670,24 @@ if (!REDUCED_MOTION && window.matchMedia("(hover: hover) and (pointer: fine)").m
   });
 }
 
+// Vidéo officielle de l'arène : lecture auto seulement si mouvement autorisé,
+// sinon le poster reste affiché (prefers-reduced-motion respecté).
+(function initArenaVideo() {
+  const video = document.getElementById("arenaVideo");
+  if (!video) return;
+  if (REDUCED_MOTION) { video.removeAttribute("autoplay"); video.pause(); return; }
+  video.muted = true;
+  const play = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) play(); else video.pause(); });
+    }, { threshold: 0.25 });
+    io.observe(video);
+  } else {
+    play();
+  }
+})();
+
 /* ---------------- Démarrage ---------------- */
 initTheme();
 initForms();
